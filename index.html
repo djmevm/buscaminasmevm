@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoMine - Buscaminas Vanguardista</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-radiation"></i> NEO<span class="accent">MINE</span></h1>
+            <p class="subtitle">Buscaminas del futuro</p>
+        </header>
+
+        <div class="game-wrapper">
+            <div class="game-info">
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-label">MINAS</div>
+                        <div class="stat-value" id="mine-count">10</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">TIEMPO</div>
+                        <div class="stat-value" id="timer">000</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">PUNTOS</div>
+                        <div class="stat-value" id="score">0</div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="reset-btn" class="control-btn">
+                        <i class="fas fa-redo"></i> Nuevo juego
+                    </button>
+                    <div class="difficulty-selector">
+                        <button class="difficulty-btn active" data-difficulty="easy">FÁCIL</button>
+                        <button class="difficulty-btn" data-difficulty="medium">MEDIO</button>
+                        <button class="difficulty-btn" data-difficulty="hard">DIFÍCIL</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-board-container">
+                <div id="game-board" class="game-board"></div>
+                <div id="particles-canvas"></div>
+            </div>
+
+            <div class="game-hud">
+                <div class="hud-section">
+                    <h3><i class="fas fa-bolt"></i> POWER-UPS</h3>
+                    <div class="powerups">
+                        <button class="powerup-btn" id="reveal-powerup" data-cost="50">
+                            <i class="fas fa-eye"></i>
+                            <span>Escáner (50 pts)</span>
+                        </button>
+                        <button class="powerup-btn" id="flag-powerup" data-cost="30">
+                            <i class="fas fa-flag"></i>
+                            <span>Auto-bandera (30 pts)</span>
+                        </button>
+                        <button class="powerup-btn" id="safe-powerup" data-cost="75">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Zona segura (75 pts)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hud-section">
+                    <h3><i class="fas fa-chart-line"></i> PROGRESO</h3>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <div class="progress-text" id="progress-text">0% COMPLETADO</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> CÓMO JUGAR</h3>
+            <div class="instruction-items">
+                <div class="instruction">
+                    <div class="instruction-icon"><i class="fas fa-mouse-pointer"></i></div>
+                    <p><strong>Click izquierdo:</strong> Revelar celda</p>
+                </div>
+                <div class="instruction">
+                    <div class="instruction-icon"><i class="fas fa-flag"></i></div>
+                    <p><strong>Click derecho:</strong> Colocar/Quitar bandera</p>
+                </div>
+                <div class="instruction">
+                    <div class="instruction-icon"><i class="fas fa-bolt"></i></div>
+                    <p><strong>Power-ups:</strong> Gana puntos para desbloquear habilidades especiales</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="audio-controls">
+            <button id="music-toggle" class="audio-btn">
+                <i class="fas fa-music"></i> Música
+            </button>
+            <button id="sound-toggle" class="audio-btn active">
+                <i class="fas fa-volume-up"></i> Sonidos
+            </button>
+            <button id="effects-toggle" class="audio-btn active">
+                <i class="fas fa-bolt"></i> Efectos
+            </button>
+        </div>
+
+        <footer class="footer">
+            <p>NeoMine v1.0 - Buscaminas del futuro | Diseño vanguardista con efectos audiovisuales</p>
+        </footer>
+    </div>
+
+    <!-- Elementos para efectos de sonido (invisibles) -->
+    <audio id="click-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3" preload="auto"></audio>
+    <audio id="flag-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-unlock-game-notification-253.mp3" preload="auto"></audio>
+    <audio id="mine-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-bomb-explosion-in-battle-2800.mp3" preload="auto"></audio>
+    <audio id="win-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" preload="auto"></audio>
+    <audio id="powerup-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-game-jump-coin-216.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
